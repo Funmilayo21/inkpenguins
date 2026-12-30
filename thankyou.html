@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>You’re on the list — Ink Penguins</title>
+  <meta name="description" content="Your Ink Penguins whitelist entry has been received.">
+  <meta name="theme-color" content="#F4EBD8">
+  <link rel="icon" href="assets/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Entry received</span><span>Ink Penguins</span><span>Watch @Inkpenguins on X</span><span>Inkchain</span>
+      <span>Entry received</span><span>Ink Penguins</span><span>Watch @Inkpenguins on X</span><span>Inkchain</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Ink Penguins home">
+        <img src="assets/logo.jpg" alt="Ink Penguins logo">
+        <b>INK PENGUINS</b>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="whitelist.html">Whitelist</a>
+        <a href="checker.html">Checker</a>
+        <a class="nav-x" href="https://x.com/Inkpenguins" target="_blank" rel="noopener">X ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <div class="wrap">
+      <section class="thanks" aria-labelledby="thanksTitle">
+        <img class="thanks-logo" src="assets/logo.jpg" alt="Ink Penguins badge">
+        <span class="kicker"><i></i> Whitelist entry received</span>
+        <h1 id="thanksTitle" style="margin-top:14px">You’re in the running.</h1>
+        <p>Your wallet is saved and your X quests are logged. Watch <b>@Inkpenguins</b> for the list, mint date and whitelist announcements.</p>
+        <div class="ticket" aria-label="Your entry">
+          <span id="ticketId">ENTRY</span>
+          <span id="ticketUser">@—</span>
+          <span id="ticketWallet">0x…</span>
+        </div>
+        <div class="thanks-actions">
+          <a class="btn primary" id="checkLink" href="checker.html">Check my spot →</a>
+          <a class="btn" href="whitelist.html">Submit another entry</a>
+          <a class="btn" href="index.html">Back home</a>
+        </div>
+        <p class="form-note" style="margin-top:18px">Keep your confirmation page. Never share your seed phrase — Ink Penguins will never ask for it.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.jpg" alt="">
+        <span>Ink Penguins</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="whitelist.html">Whitelist</a>
+        <a href="checker.html">Checker</a>
+        <a href="https://x.com/Inkpenguins" target="_blank" rel="noopener">X / Twitter</a>
+      </div>
+      <div class="footer-note">© <span data-year></span> Ink Penguins. Launching on Inkchain. Paste your wallet — never share a seed phrase.</div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const wallet = params.get("wallet") || "";
+      const username = params.get("username") || "";
+      const id = params.get("id") || "ENTRY";
+      const $id = document.getElementById("ticketId");
+      const $user = document.getElementById("ticketUser");
+      const $wallet = document.getElementById("ticketWallet");
+      const $check = document.getElementById("checkLink");
+      $id.textContent = id;
+      $user.textContent = username ? "@" + username : "@—";
+      $wallet.textContent = window.Ink ? window.Ink.shortWallet(wallet) : (wallet ? wallet.slice(0, 6) + "…" + wallet.slice(-4) : "0x…");
+      if (wallet) $check.href = "checker.html?wallet=" + encodeURIComponent(wallet);
+      else if (username) $check.href = "checker.html?username=" + encodeURIComponent(username);
+    })();
+  </script>
+</body>
+</html>
