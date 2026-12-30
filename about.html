@@ -360,6 +360,11 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
 
 .penguin-fx-layer{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
 
+/* keep the top ticker moving even when the device has reduced-motion enabled */
+@media (prefers-reduced-motion:reduce){
+  .ticker-track{animation:slide 28s linear infinite!important}
+}
+
 </style>
 </head>
 <body>
@@ -378,8 +383,8 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
       </a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="/" class="active">Home</a>
-        <a href="/about">About</a>
+        <a href="/">Home</a>
+        <a href="/about" class="active">About</a>
         <a href="/whitelist">Whitelist</a>
         <a href="/checker">Checker</a>
         <a href="/invite">Invite</a>
@@ -597,6 +602,18 @@ window.INK_CONFIG = {
     if (task.id === "comment") return pinned;
     return task.link || pinned;
   }
+
+  // keep the active nav pill on the current page
+  (function syncActiveNav() {
+    const path = (location.pathname.replace(/\/+$/, "") || "/").replace(/\.html$/, "");
+    const map = { "/": "/", "/index": "/", "/about": "/about", "/whitelist": "/whitelist", "/checker": "/checker", "/invite": "/invite" };
+    const current = map[path] || path;
+    $$(".nav-links a").forEach((a) => {
+      const href = a.getAttribute("href") || "";
+      if (href.charAt(0) !== "/") return;
+      a.classList.toggle("active", href === current);
+    });
+  })();
 
   // mobile nav
   const toggle = $(".nav-toggle");
