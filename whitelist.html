@@ -1015,7 +1015,7 @@ window.INK_CONFIG = {
           wallet: eligibleWallet,
           username: u,
           commentLink,
-          tasks: ["follow", "like_repost", "comment"]
+          tasks: ["follow", "like", "repost", "comment"]
         })
       });
       let data = {};
@@ -1023,6 +1023,7 @@ window.INK_CONFIG = {
       if (!res.ok || data.error) {
         if (data.field === "wallet") walletWrap.classList.add("bad");
         if (data.field === "username") usernameWrap.classList.add("bad");
+        if (data.field === "commentLink") commentLinkWrap.classList.add("bad");
         setMsg(formMsg, data.error || "Something went wrong. Please try again.");
         return;
       }
