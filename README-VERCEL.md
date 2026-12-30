@@ -29,7 +29,7 @@ assets/
   favicon.ico        32×32     legacy fallback
 ```
 
-The old root-level `logo.jpg`, `cover.jpg`, `penguin-*.jpg` are no longer referenced by the pages and can stay in the repo (or be removed later — nothing on the site needs them once the new files are live).
+All images (WebP, JPG fallbacks, favicon) now live in `assets/`, which is the path every page references (`/assets/...`). Keep them there: the previous root-level copies caused every image on the live Vercel site to 404.
 
 ## What changed in this pass
 
