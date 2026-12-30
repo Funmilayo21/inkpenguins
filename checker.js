@@ -39,7 +39,7 @@
       </dl>
       <div class="result-actions">
         <a class="btn small" href="https://x.com/${encodeURIComponent(CFG.xHandle || "Inkpenguins")}" target="_blank" rel="noopener">Follow on X ↗</a>
-        <a class="btn small" href="index.html">Back to home</a>
+        <a class="btn small" href="/">Back to home</a>
       </div>`;
   }
 
@@ -49,8 +49,8 @@
       <h3>No entry found.</h3>
       <p>We couldn’t find <b>${escapeHtml(query)}</b> on the whitelist${kind === "wallet" ? " for that wallet" : " for that X username"}. If you haven’t entered yet, it only takes a minute.</p>
       <div class="result-actions">
-        <a class="btn small primary" href="whitelist.html">Join the whitelist →</a>
-        <a class="btn small" href="checker.html">Check another</a>
+        <a class="btn small primary" href="/whitelist">Join the whitelist →</a>
+        <a class="btn small" href="/checker">Check another</a>
       </div>`;
   }
 

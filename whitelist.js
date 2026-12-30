@@ -176,7 +176,7 @@
         username: data.username || username,
         id: data.id || ""
       });
-      window.location.href = "thankyou.html?" + params.toString();
+      window.location.href = "/thankyou?" + params.toString();
     } catch (err) {
       console.error(err);
       setMessage("Could not reach the whitelist server. Check your connection and try again.");
