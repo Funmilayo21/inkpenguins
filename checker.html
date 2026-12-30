@@ -445,8 +445,10 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
       </div>
       <div class="footer-links">
         <a href="/">Home</a>
+        <a href="/about">About</a>
         <a href="/whitelist">Whitelist</a>
-        <a href="/checker">Checker</a>
+        <a href="/checker" class="active">Checker</a>
+        <a href="/invite">Invite</a>
         <a href="https://x.com/Inkpenguins" target="_blank" rel="noopener">X / Twitter</a>
       </div>
       <div class="footer-note">© <span data-year></span> Ink Penguins. Launching on Inkchain. Paste your wallet — never share a seed phrase.</div>
@@ -508,7 +510,9 @@ window.INK_CONFIG = {
         "/api/check": "check",
         "/api/stats": "stats",
         "/api/admin/entries": "adminEntries",
-        "/api/admin/status": "adminStatus"
+        "/api/admin/status": "adminStatus",
+        "/api/contest": "contest",
+        "/api/leaderboard": "leaderboard"
       };
       const action = actionMap[route] || route.replace(/^\//, "");
       const sep = API_BASE.indexOf("?") === -1 ? "?" : "&";

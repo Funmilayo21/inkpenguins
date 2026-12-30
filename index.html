@@ -379,8 +379,10 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="/" class="active">Home</a>
+        <a href="/about">About</a>
         <a href="/whitelist">Whitelist</a>
         <a href="/checker">Checker</a>
+        <a href="/invite">Invite</a>
         <a class="nav-x" href="https://x.com/Inkpenguins" target="_blank" rel="noopener">X ↗</a>
       </nav>
     </div>
@@ -482,6 +484,36 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
 
     <section>
       <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Mint &amp; utilities</div>
+            <h2>Two phases. One flock.</h2>
+            <p>1,111 penguins launching on Inkchain. Free mint goes first, whitelist mint next, then public.</p>
+          </div>
+          <a class="btn small" href="/about">Read the full story</a>
+        </div>
+        <div class="steps">
+          <article class="step-card">
+            <span class="step-num">PHASE 01 / FREE MINT</span>
+            <h3>Free mint first</h3>
+            <p>Free mint opens before anything else. The top 200 wallets on the invite leaderboard each earn a free mint spot.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">PHASE 02 / WHITELIST</span>
+            <h3>Whitelist mint — $0.35 in ETH</h3>
+            <p>Whitelisted wallets mint next for $0.35 worth of ETH on Inkchain, ahead of the public mint.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">UTILITY / INVITE CONTEST</span>
+            <h3>Bring the flock</h3>
+            <p>Generate a referral link from your wallet and invite friends. The leaderboard tracks every referral. <a href="/invite"><b>Invite contest →</b></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
         <div class="cta-band">
           <div>
             <div class="eyebrow" style="color:var(--lime)">Whitelist season</div>
@@ -505,8 +537,10 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
       </div>
       <div class="footer-links">
         <a href="/">Home</a>
+        <a href="/about">About</a>
         <a href="/whitelist">Whitelist</a>
         <a href="/checker">Checker</a>
+        <a href="/invite">Invite</a>
         <a href="https://x.com/Inkpenguins" target="_blank" rel="noopener">X / Twitter</a>
       </div>
       <div class="footer-note">© <span data-year></span> Ink Penguins. Launching on Inkchain. Paste your wallet — never share a seed phrase.</div>
@@ -568,7 +602,9 @@ window.INK_CONFIG = {
         "/api/check": "check",
         "/api/stats": "stats",
         "/api/admin/entries": "adminEntries",
-        "/api/admin/status": "adminStatus"
+        "/api/admin/status": "adminStatus",
+        "/api/contest": "contest",
+        "/api/leaderboard": "leaderboard"
       };
       const action = actionMap[route] || route.replace(/^\//, "");
       const sep = API_BASE.indexOf("?") === -1 ? "?" : "&";

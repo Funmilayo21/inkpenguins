@@ -516,8 +516,10 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
       </div>
       <div class="footer-links">
         <a href="/">Home</a>
-        <a href="/whitelist">Whitelist</a>
+        <a href="/about">About</a>
+        <a href="/whitelist" class="active">Whitelist</a>
         <a href="/checker">Checker</a>
+        <a href="/invite">Invite</a>
         <a href="https://x.com/Inkpenguins" target="_blank" rel="noopener">X / Twitter</a>
       </div>
       <div class="footer-note">© <span data-year></span> Ink Penguins. Launching on Inkchain. Paste your wallet — never share a seed phrase.</div>
@@ -579,7 +581,9 @@ window.INK_CONFIG = {
         "/api/check": "check",
         "/api/stats": "stats",
         "/api/admin/entries": "adminEntries",
-        "/api/admin/status": "adminStatus"
+        "/api/admin/status": "adminStatus",
+        "/api/contest": "contest",
+        "/api/leaderboard": "leaderboard"
       };
       const action = actionMap[route] || route.replace(/^\//, "");
       const sep = API_BASE.indexOf("?") === -1 ? "?" : "&";
@@ -700,6 +704,11 @@ window.INK_CONFIG = {
   if (followBtn) followBtn.href = "https://x.com/intent/follow?screen_name=" + encodeURIComponent(CFG.xHandle || "Inkpenguins");
   if (likeBtn) likeBtn.href = PINNED;
   if (commentBtn) commentBtn.href = PINNED;
+
+  try {
+    const refParam = new URLSearchParams(location.search).get("ref");
+    if (refParam && /^0x[a-fA-F0-9]{40}$/.test(refParam.trim())) localStorage.setItem("inkpenguins:ref", refParam.trim());
+  } catch (_) {}
 
   let eligibleWallet = "";
   let username = "";
@@ -1015,6 +1024,7 @@ window.INK_CONFIG = {
           wallet: eligibleWallet,
           username: u,
           commentLink,
+          referredBy: (function () { try { const r = localStorage.getItem("inkpenguins:ref") || ""; return /^0x[a-fA-F0-9]{40}$/.test(r) ? r : ""; } catch (_) { return ""; } })(),
           tasks: ["follow", "like", "repost", "comment"]
         })
       });
@@ -1028,6 +1038,7 @@ window.INK_CONFIG = {
         return;
       }
       rememberLink(commentLink);
+      try { localStorage.removeItem("inkpenguins:ref"); } catch (_) {}
       const params = new URLSearchParams({ wallet: eligibleWallet, username: data.username || u, id: data.id || "" });
       window.location.href = "/thankyou?" + params.toString();
     } catch (err) {
