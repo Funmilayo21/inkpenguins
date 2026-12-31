@@ -365,6 +365,10 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
   .ticker-track{animation:slide 28s linear infinite!important}
 }
 
+/* long wallet strings wrap inside cards instead of overflowing */
+.task-copy{min-width:0}
+.task-copy h3,.task-copy p{overflow-wrap:anywhere;word-break:break-word}
+
 </style>
 </head>
 <body>
@@ -513,6 +517,30 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
             <h3>Bring the flock</h3>
             <p>Generate a referral link from your wallet and invite friends. The leaderboard tracks every referral. <a href="/invite"><b>Invite contest →</b></a></p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="leaderboardSection">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Invite contest</div>
+            <h2>Leaderboard</h2>
+            <p>Top 200 referrers win a free mint spot. Updates live as people invite.</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <span class="pill orange" id="homeContestPill">Loading…</span>
+            <a class="btn small" href="/invite">Get your referral link →</a>
+          </div>
+        </div>
+        <div class="panel" style="padding:20px 22px">
+          <div class="progress-top" style="margin-bottom:12px">
+            <span id="homeBoardMeta">Loading leaderboard…</span>
+            <span class="mono" id="homeBoardCount"></span>
+          </div>
+          <ol class="tasks" id="homeBoard" style="margin-top:0"></ol>
+          <p class="form-note" id="homeBoardMsg" hidden></p>
         </div>
       </div>
     </section>
@@ -835,6 +863,57 @@ window.INK_CONFIG = {
 })();
 
   </script>
+  <script>
+(function () {
+  const { api, escapeHtml, shortWallet } = window.Ink;
+  const list = document.getElementById("homeBoard");
+  const meta = document.getElementById("homeBoardMeta");
+  const count = document.getElementById("homeBoardCount");
+  const msg = document.getElementById("homeBoardMsg");
+  const pill = document.getElementById("homeContestPill");
+  const $ = (s) => document.querySelector(s);
+
+  function render(data) {
+    const live = !!data.live;
+    pill.textContent = live ? "Live now" : "Coming soon";
+    pill.classList.toggle("orange", live);
+    const leaders = data.leaders || [];
+    const topN = data.topN || 200;
+    meta.textContent = (data.totalReferrals || 0) + " referral" + (data.totalReferrals === 1 ? "" : "s") + " from " + (data.totalReferrers || 0) + " wallet" + (data.totalReferrers === 1 ? "" : "s");
+    count.textContent = "Top " + topN + " win free mint";
+    if (!leaders.length) {
+      list.innerHTML = "";
+      msg.hidden = false;
+      msg.textContent = live ? "No referrals yet. Grab your link and be the first on the board." : "The leaderboard opens when the contest goes live.";
+      return;
+    }
+    msg.hidden = true;
+    list.innerHTML = leaders.slice(0, 10).map((x) => {
+      const top = x.rank <= topN;
+      return '<li class="task">' +
+        '<span class="task-check">' + x.rank + '</span>' +
+        '<div class="task-copy"><h3>' + escapeHtml(shortWallet ? shortWallet(x.wallet) : x.wallet) + '</h3>' +
+        '<p>' + escapeHtml(x.wallet) + '</p></div>' +
+        '<span class="pill' + (top ? " orange" : "") + '">' + x.referrals + ' ref' + (x.referrals === 1 ? "" : "s") + '</span></li>';
+    }).join("");
+  }
+
+  async function load() {
+    try {
+      const res = await fetch(api("/api/leaderboard"));
+      const data = await res.json();
+      if (data && data.error) throw new Error(data.error);
+      render(data);
+    } catch (err) {
+      pill.textContent = "Coming soon";
+      meta.textContent = "Leaderboard unavailable right now.";
+    }
+  }
+  load();
+  setInterval(load, 30000);
+})();
+</script>
+
 </body>
 </html>
 
