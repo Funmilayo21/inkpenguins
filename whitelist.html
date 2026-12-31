@@ -429,6 +429,9 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
         </aside>
 
         <div class="wl-main">
+          <section class="panel" id="refNotice" hidden style="padding:14px 18px">
+            <p class="form-note" style="margin:0"><b>You opened an invite link.</b> Complete all the steps below and submit — your entry will count as a referral for the wallet that invited you.</p>
+          </section>
           <section class="panel" id="walletPanel" aria-labelledby="walletTitle">
             <div class="panel-head">
               <h2 id="walletTitle">Step 1 · Check your wallet</h2>
@@ -730,7 +733,11 @@ window.INK_CONFIG = {
 
   try {
     const refParam = new URLSearchParams(location.search).get("ref");
-    if (refParam && /^0x[a-fA-F0-9]{40}$/.test(refParam.trim())) localStorage.setItem("inkpenguins:ref", refParam.trim());
+    if (refParam && /^0x[a-fA-F0-9]{40}$/.test(refParam.trim())) {
+      localStorage.setItem("inkpenguins:ref", refParam.trim());
+      const notice = document.getElementById("refNotice");
+      if (notice) notice.hidden = false;
+    }
   } catch (_) {}
 
   let eligibleWallet = "";
