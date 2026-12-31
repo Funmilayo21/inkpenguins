@@ -411,6 +411,24 @@ table.admin td.mono{font-family:'DM Mono',monospace;font-size:12px}
         </div>
         <p class="form-note" style="margin-top:18px">Keep your confirmation page. Never share your seed phrase — Ink Penguins will never ask for it.</p>
       </section>
+
+      <section class="panel" id="thanksInvite" hidden style="margin-top:22px">
+        <div class="panel-head">
+          <h2>Step 2 · Invite your friends</h2>
+          <span class="pill orange">Invite contest</span>
+        </div>
+        <p class="form-note" style="margin-top:0">Your entry is complete, so your referral link is ready. Share it — anyone who opens it goes straight to the whitelist tasks, and when they finish and submit, the referral counts for you. Top 200 referrers win a free mint spot.</p>
+        <div class="field full" style="margin-top:14px">
+          <label for="thanksRefLink">Your invite link <small>Share this link</small></label>
+          <div class="input-wrap"><input id="thanksRefLink" readonly></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="button" id="thanksCopyBtn">Copy link</button>
+          <a class="btn" id="thanksShareBtn" target="_blank" rel="noopener">Share on X ↗</a>
+          <a class="btn" href="/invite">Leaderboard →</a>
+        </div>
+        <p class="form-msg ok" id="thanksCopyMsg" aria-live="polite"></p>
+      </section>
     </div>
   </main>
 
@@ -732,5 +750,34 @@ window.INK_CONFIG = {
 })();
 
   </script>
+  <script>
+(function () {
+  const params = new URLSearchParams(location.search);
+  const wallet = (params.get("wallet") || "").trim();
+  if (!/^0x[a-fA-F0-9]{40}$/.test(wallet)) return;
+  const panel = document.getElementById("thanksInvite");
+  const input = document.getElementById("thanksRefLink");
+  const copyBtn = document.getElementById("thanksCopyBtn");
+  const copyMsg = document.getElementById("thanksCopyMsg");
+  const shareBtn = document.getElementById("thanksShareBtn");
+  if (!panel || !input) return;
+  const base = /^https?:$/.test(location.protocol) ? location.origin : "https://www.inkpenguins.online";
+  const url = base + "/whitelist?ref=" + wallet;
+  input.value = url;
+  panel.hidden = false;
+  shareBtn.href = "https://x.com/intent/tweet?text=" + encodeURIComponent("I'm in the Ink Penguins whitelist. Join through my link and let's both get inked: " + url);
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      copyMsg.textContent = "Link copied.";
+    } catch (_) {
+      input.select();
+      try { document.execCommand("copy"); copyMsg.textContent = "Link copied."; }
+      catch (e) { copyMsg.textContent = "Copy the link above."; }
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
